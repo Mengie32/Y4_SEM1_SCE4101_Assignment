@@ -54,7 +54,7 @@ function B_SCE4101_DimensionalityReduction_students
     title('Explained (Cumulative)');
 
 
-    max_dimensions = 9;
+    max_dimensions = 9; % For at least 90% variance explained
     FeatureMatrix_PCA = FeatureMatrix_ordered*coeff(:,1:max_dimensions);
     TargetClass_C = Targets_1_of_K_ordered(:,1:C);
     
