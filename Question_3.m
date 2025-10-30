@@ -14,7 +14,7 @@ clear all;
 % Fix RNG
 setdemorandstream(491218382);
 
-load('FeatureMatrix_PCA_5Classes.mat');
+load('FeatureMatrix_PCA_10Classes.mat');
 x = FeatureMatrix_PCA';
 t = TargetClass_C';
 

@@ -13,7 +13,7 @@ function B_SCE4101_DimensionalityReduction_students
     load('Targets_1_of_K.mat')
     
     %% Propeties       
-    C = 5; % Number of classes to consider... '1','2',...
+    C = 10; % Number of classes to consider... '1','2',...
     howMany = 4800;
     
     %% Obtain Features ordered per C classes
@@ -59,9 +59,9 @@ function B_SCE4101_DimensionalityReduction_students
     TargetClass_C = Targets_1_of_K_ordered(:,1:C);
     
     figure;
-    gscatter(FeatureMatrix_PCA(:,1),FeatureMatrix_PCA(:,2),TargetClass_C,['r','g','b','cyan','magenta'],'.',5);
+    gscatter(FeatureMatrix_PCA(:,1),FeatureMatrix_PCA(:,2),TargetClass_C,['r','b','g'],'o+*.x^v><_',5);
     title("First 2 principle components for digits 1,2");
-    legend('Digit 1','Digit 2','Digit 3','Digit 4','Digit 5');
+    legend('Digit 1','Digit 2','Digit 3','Digit 4','Digit 5','Digit 6','Digit 7','Digit 8','Digit 9','Digit 0');
     xlabel("1st Principle Component");
     ylabel("2nd Principle Component");
     
