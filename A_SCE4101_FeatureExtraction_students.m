@@ -9,7 +9,7 @@ function A_SCE4101_FeatureExtraction
     
     %% Load Original Dataset
     file = load('datasets\emnist-digits.mat');
-    dataset = file.dataset;
+    dataset = file.DigitDataset;
 
     plotting = 0;
     
