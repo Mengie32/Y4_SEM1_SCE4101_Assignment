@@ -13,7 +13,7 @@ function B_SCE4101_DimensionalityReduction_students
     load('Targets_1_of_K.mat')
     
     %% Propeties       
-    C = 3; % Number of classes to consider... '1','2','3'
+    C = 2; % Number of classes to consider... '1','2'
     howMany = 4800;
     
     %% Obtain Features ordered per C classes
@@ -54,22 +54,22 @@ function B_SCE4101_DimensionalityReduction_students
     title('Explained (Cumulative)');
 
 
-    max_dimensions = 3;
+    max_dimensions = 9;
     FeatureMatrix_PCA = FeatureMatrix_ordered*coeff(:,1:max_dimensions);
     TargetClass_C = Targets_1_of_K_ordered(:,1:C);
     
     figure;
-    gscatter(FeatureMatrix_PCA(:,1),FeatureMatrix_PCA(:,2),TargetClass_C,['r','g','b'],'.',5);
-    title("First 2 principle components for digits 1,2,3");
-    legend('Digit 1','Digit 2','Digit 3');
+    gscatter(FeatureMatrix_PCA(:,1),FeatureMatrix_PCA(:,2),TargetClass_C,['r','g'],'.',5);
+    title("First 2 principle components for digits 1,2");
+    legend('Digit 1','Digit 2');
     xlabel("1st Principle Component");
     ylabel("2nd Principle Component");
     
     % Not Required
-    if max_dimensions >=3
+    if max_dimensions >=3 && C == 3
         figure;
         scatter3(FeatureMatrix_PCA(:,1),FeatureMatrix_PCA(:,2),FeatureMatrix_PCA(:,3),10,TargetClass_C,'.');
-        title("First 3 principle components for digits 1,2,3");
+        title("First 3 principle components for digits 1,2");
         %legend('Digit 1','Digit 2','Digit 3'); % Doesn't work on scatter3
         xlabel("1st Principle Component");
         ylabel("2nd Principle Component");
