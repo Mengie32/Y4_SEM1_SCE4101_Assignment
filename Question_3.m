@@ -14,9 +14,13 @@ clear all;
 % Fix RNG
 setdemorandstream(491218382);
 
-load('FeatureMatrix_PCA_2Classes.mat');
+load('FeatureMatrix_PCA_5Classes.mat');
 x = FeatureMatrix_PCA';
 t = TargetClass_C';
+
+% Create a Pattern Recognition Network
+hiddenLayerSize = 10;
+net = patternnet(hiddenLayerSize, trainFcn);
 
 % Choose a Training Function
 % For a list of all training functions type: help nntrain
@@ -24,11 +28,12 @@ t = TargetClass_C';
 % 'trainbr' takes longer but may be better for challenging problems.
 % 'trainscg' uses less memory. Suitable in low memory situations.
 % 'traingdm'  Gradient Descent w/ Momentum
-trainFcn = 'trainscg';  % Scaled conjugate gradient backpropagation.
+trainFcn = 'traingdm';  % Scaled conjugate gradient backpropagation.
 
-% Create a Pattern Recognition Network
-hiddenLayerSize = 10;
-net = patternnet(hiddenLayerSize, trainFcn);
+% Choose a Performance Function
+% For a list of all performance functions type: help nnperformance
+% 'mse' Mean Squared Error
+net.performFcn = 'mse';  % Cross Entropy
 
 % Choose Input and Output Pre/Post-Processing Functions
 % For a list of all processing functions type: help nnprocess
@@ -41,11 +46,6 @@ net.divideMode = 'sample';  % Divide up every sample
 net.divideParam.trainRatio = 70/100;
 net.divideParam.valRatio = 15/100;
 net.divideParam.testRatio = 15/100;
-
-% Choose a Performance Function
-% For a list of all performance functions type: help nnperformance
-% 'mse' Mean Squared Error
-net.performFcn = 'mse';  % Cross Entropy
 
 % Choose Plot Functions
 % For a list of all plot functions type: help nnplot
