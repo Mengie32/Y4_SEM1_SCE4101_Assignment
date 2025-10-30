@@ -18,10 +18,6 @@ load('FeatureMatrix_PCA_5Classes.mat');
 x = FeatureMatrix_PCA';
 t = TargetClass_C';
 
-% Create a Pattern Recognition Network
-hiddenLayerSize = 10;
-net = patternnet(hiddenLayerSize, trainFcn);
-
 % Choose a Training Function
 % For a list of all training functions type: help nntrain
 % 'trainlm' is usually fastest.
@@ -30,10 +26,15 @@ net = patternnet(hiddenLayerSize, trainFcn);
 % 'traingdm'  Gradient Descent w/ Momentum
 trainFcn = 'traingdm';  % Scaled conjugate gradient backpropagation.
 
+% Create a Pattern Recognition Network
+hiddenLayerSize = 10;
+net = patternnet(hiddenLayerSize, trainFcn);
+
 % Choose a Performance Function
 % For a list of all performance functions type: help nnperformance
 % 'mse' Mean Squared Error
-net.performFcn = 'mse';  % Cross Entropy
+% 'crossentropy'  Cross Entropy
+net.performFcn = 'crossentropy';  % Cross Entropy
 
 % Choose Input and Output Pre/Post-Processing Functions
 % For a list of all processing functions type: help nnprocess
@@ -77,7 +78,7 @@ valCA   = getPercentageClassificationAccuracy(valTargets,y)
 testCA  = getPercentageClassificationAccuracy(testTargets,y)
 
 % View the Network
-view(net)
+%view(net)
 
 % Plots
 % Uncomment these lines to enable various plots.
