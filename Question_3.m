@@ -44,7 +44,8 @@ net.divideParam.testRatio = 15/100;
 
 % Choose a Performance Function
 % For a list of all performance functions type: help nnperformance
-net.performFcn = 'crossentropy';  % Cross Entropy
+% 'mse' Mean Squared Error
+net.performFcn = 'mse';  % Cross Entropy
 
 % Choose Plot Functions
 % For a list of all plot functions type: help nnplot
@@ -66,7 +67,7 @@ percentErrors = sum(tind ~= yind)/numel(tind);
 trainTargets = t .* tr.trainMask{1};
 valTargets = t .* tr.valMask{1};
 testTargets = t .* tr.testMask{1};
-trainPerformance = perform(net,trainTargets,y)
+trainPerformance = perform(net,trainTargets,y);
 valPerformance = perform(net,valTargets,y)
 testPerformance = perform(net,testTargets,y)
 
