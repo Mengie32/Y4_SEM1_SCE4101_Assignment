@@ -12,7 +12,7 @@ close all;
 clear all;
 
 % Fix RNG
-setdemorandstream(491218382);
+%setdemorandstream(491218382);
 
 load('FeatureMatrix_PCA_10Classes.mat');
 x = FeatureMatrix_PCA';
@@ -24,10 +24,10 @@ t = TargetClass_C';
 % 'trainbr' takes longer but may be better for challenging problems.
 % 'trainscg' uses less memory. Suitable in low memory situations.
 % 'traingdm'  Gradient Descent w/ Momentum
-trainFcn = 'traingdm';  % Scaled conjugate gradient backpropagation.
+trainFcn = 'trainscg';  % Scaled conjugate gradient backpropagation.
 
 % Create a Pattern Recognition Network
-hiddenLayerSize = 10;
+hiddenLayerSize = 1;
 net = patternnet(hiddenLayerSize, trainFcn);
 
 % Choose a Performance Function
