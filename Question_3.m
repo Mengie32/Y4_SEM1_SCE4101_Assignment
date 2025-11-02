@@ -27,7 +27,7 @@ t = TargetClass_C';
 trainFcn = 'trainscg';  % Scaled conjugate gradient backpropagation.
 
 % Create a Pattern Recognition Network
-hiddenLayerSize = 1;
+hiddenLayerSize = 20;
 net = patternnet(hiddenLayerSize, trainFcn);
 
 % Choose a Performance Function
