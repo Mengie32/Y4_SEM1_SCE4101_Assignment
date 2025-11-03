@@ -7,6 +7,11 @@
 %   time_1k - input data.
 %   sine_noisy_1k - target data.
 
+clear all;
+close all;
+clc;
+
+load("Sine_Data.mat");
 x = time_1k;
 t = sine_noisy_1k;
 
@@ -41,7 +46,7 @@ net.performFcn = 'mse';  % Mean Squared Error
 % Choose Plot Functions
 % For a list of all plot functions type: help nnplot
 net.plotFcns = {'plotperform','plottrainstate','ploterrhist', ...
-  'plotregression', 'plotfit'};
+    'plotregression', 'plotfit'};
 
 % Train the Network
 [net,tr] = train(net,x,t);
@@ -55,12 +60,15 @@ performance = perform(net,t,y)
 trainTargets = t .* tr.trainMask{1};
 valTargets = t .* tr.valMask{1};
 testTargets = t .* tr.testMask{1};
+
+gscatter(time_1k,t,'.',['r','g','b']); %TODO!
+
 trainPerformance = perform(net,trainTargets,y)
 valPerformance = perform(net,valTargets,y)
 testPerformance = perform(net,testTargets,y)
 
 % View the Network
-view(net)
+%view(net)
 
 % Plots
 % Uncomment these lines to enable various plots.
@@ -74,21 +82,21 @@ view(net)
 % Change the (false) values to (true) to enable the following code blocks.
 % See the help for each generation function for more information.
 if (false)
-  % Generate MATLAB function for neural network for application
-  % deployment in MATLAB scripts or with MATLAB Compiler and Builder
-  % tools, or simply to examine the calculations your trained neural
-  % network performs.
-  genFunction(net,'myNeuralNetworkFunction');
-  y = myNeuralNetworkFunction(x);
+    % Generate MATLAB function for neural network for application
+    % deployment in MATLAB scripts or with MATLAB Compiler and Builder
+    % tools, or simply to examine the calculations your trained neural
+    % network performs.
+    genFunction(net,'myNeuralNetworkFunction');
+    y = myNeuralNetworkFunction(x);
 end
 if (false)
-  % Generate a matrix-only MATLAB function for neural network code
-  % generation with MATLAB Coder tools.
-  genFunction(net,'myNeuralNetworkFunction','MatrixOnly','yes');
-  y = myNeuralNetworkFunction(x);
+    % Generate a matrix-only MATLAB function for neural network code
+    % generation with MATLAB Coder tools.
+    genFunction(net,'myNeuralNetworkFunction','MatrixOnly','yes');
+    y = myNeuralNetworkFunction(x);
 end
 if (false)
-  % Generate a Simulink diagram for simulation or deployment with.
-  % Simulink Coder tools.
-  gensim(net);
+    % Generate a Simulink diagram for simulation or deployment with.
+    % Simulink Coder tools.
+    gensim(net);
 end
