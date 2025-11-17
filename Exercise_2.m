@@ -13,6 +13,7 @@ clc;
 
 load("Sine_Data.mat");
 x = time_1k;
+t_target = sine_clean_1k;
 t = sine_noisy_1k;
 
 % Choose a Training Function
@@ -64,9 +65,14 @@ testTargets = t .* tr.testMask{1};
 G = [tr.trainMask{1}; 2.*tr.valMask{1}; 3.*tr.testMask{1}];
 G(isnan(G)) = 0;
 G = sum(G);
+
+% TODO: Adjust plots ⇒ Improve Readability
+figure; hold on;
 gscatter(x,t,G,['r','g','b'],'.');
-legend('Train', 'Validation','Test');
-xlable('Time/s');
+plot(x,y)
+plot(x,t_target)
+legend('Train', 'Validation','Test','Fit','Target');
+xlabel('Time/s');
 
 trainPerformance = perform(net,trainTargets,y)
 valPerformance = perform(net,valTargets,y)
