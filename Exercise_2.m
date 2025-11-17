@@ -61,7 +61,12 @@ trainTargets = t .* tr.trainMask{1};
 valTargets = t .* tr.valMask{1};
 testTargets = t .* tr.testMask{1};
 
-gscatter(time_1k,t,'.',['r','g','b']); %TODO!
+G = [tr.trainMask{1}; 2.*tr.valMask{1}; 3.*tr.testMask{1}];
+G(isnan(G)) = 0;
+G = sum(G);
+gscatter(x,t,G,['r','g','b'],'.');
+legend('Train', 'Validation','Test');
+xlable('Time/s');
 
 trainPerformance = perform(net,trainTargets,y)
 valPerformance = perform(net,valTargets,y)
