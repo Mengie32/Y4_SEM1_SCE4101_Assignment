@@ -71,7 +71,7 @@ figure; hold on;
 gscatter(x,t,G,['r','g','b'],'.');
 plot(x,y,'LineWidth',1.5)
 plot(x,t_target,'LineWidth',1.5)
-legend('Train', 'Validation','Test','Fit','Target');
+legend('Train', 'Validation','Test','Fit','Target Function');
 xlabel('Time/s');
 
 trainPerformance = perform(net,trainTargets,y)
