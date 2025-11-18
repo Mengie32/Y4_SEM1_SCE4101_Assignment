@@ -12,11 +12,16 @@ close all;
 clc;
 
 load("Sine_Data.mat");
-x = time_1k;
-t_target = sine_clean_1k;
-t = sine_noisy_1k;
+x = {time_1k, time_20k};
+t_target = {sine_clean_1k,sine_clean_20k};
+t = {sine_noisy_1k,sine_noisy_20k};
+labels = ["1kHz Sine","20kHz Sine"];
 
-function TrainNet(x,t_target,t)
+for i = 1:1:2
+    TrainNet(cell2mat(x(i)),cell2mat(t_target(i)),cell2mat(t(i)),labels(i))
+end
+
+function TrainNet(x,t_target,t,label)
     % Choose a Training Function
     % For a list of all training functions type: help nntrain
     % 'trainlm' is usually fastest.
@@ -69,6 +74,7 @@ function TrainNet(x,t_target,t)
     
     % TODO: Adjust plots ⇒ Improve Readability
     figure; hold on;
+    title(strcat("Data for ",label))
     gscatter(x,t,G,['r','g','b'],'.');
     plot(x,y,'LineWidth',1.5)
     plot(x,t_target,'LineWidth',1.5)
@@ -84,7 +90,8 @@ function TrainNet(x,t_target,t)
     
     % Plots
     % Uncomment these lines to enable various plots.
-    %figure, plotperform(tr)
+    figure, plotperform(tr)
+    subtitle(label)
     %figure, plottrainstate(tr)
     %figure, ploterrhist(e)
     %figure, plotregression(t,y)
