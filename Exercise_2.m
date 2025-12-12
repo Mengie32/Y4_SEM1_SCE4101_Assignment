@@ -72,13 +72,14 @@ function TrainNet(hiddenLayerSize)
     G = sum(G);
     
     % TODO: Adjust plots ⇒ Improve Readability
-    figure; hold on;
+    f = figure; hold on;
     title(strcat("Data for ",num2str(hiddenLayerSize),' Hidden Layers'))
-    gscatter(x,t,G,['r','g','b'],'.');
+    gscatter(x,t,G,['r','g','b'],'.',0.4);
     plot(x,y,'LineWidth',2)
-    plot(x,t_target,'LineWidth',2)
+    plot(x,t_target,'LineWidth',1.8)
     legend('Train', 'Validation','Test','Fit','Target Function');
     xlabel('Time/s');
+    f.Position = [0,0,1000,800];
     
     trainPerformance = perform(net,trainTargets,y);
     valPerformance = perform(net,valTargets,y);
